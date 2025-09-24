@@ -1,0 +1,268 @@
+/* --- 1. Import Font & Define Theme --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --font-primary: 'Poppins', sans-serif;
+  --color-bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color-card: rgba(255, 255, 255, 0.98);
+  --color-primary: #6a11cb;
+  --color-secondary: #2575fc;
+  --color-text: #333;
+  --color-text-light: #555;
+  --color-shadow: rgba(100, 100, 111, 0.2);
+  --color-danger-strong: #c0392b;
+  --color-danger-light: #e74c3c;
+  --priority-high: #ffdddd;
+  --priority-medium: #fff9c4;
+  --priority-low: #e8f5e9;
+  --border-radius: 12px;
+  --transition-speed: 0.3s;
+}
+
+/* --- 2. Keyframe Animations --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 3. General & Body Styles --- */
+body {
+  font-family: var(--font-primary);
+  background: var(--color-bg-gradient);
+  color: var(--color-text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 750px;
+  background: var(--color-card);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px 0 var(--color-shadow);
+  padding: 30px 40px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+/* --- 4. Advanced Input Area --- */
+.advanced-input {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1.5fr 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.advanced-input input,
+.advanced-input select {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-size: 14px;
+  font-family: var(--font-primary);
+  transition: all var(--transition-speed) ease;
+  width: 100%;
+}
+
+.advanced-input input:focus,
+.advanced-input select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(106, 17, 203, 0.2);
+}
+
+.advanced-input button {
+  padding: 12px 20px;
+  border: none;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  height: 100%;
+}
+
+.advanced-input button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- 5. Study Timer --- */
+.study-timer {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: var(--border-radius);
+}
+
+.time-display {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.timer-controls button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- 6. Task List --- */
+.tasks {
+  list-style-type: none;
+  padding: 0;
+  text-align: left;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.tasks li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: var(--border-radius);
+  margin-bottom: 10px;
+  border-left: 5px solid; /* For priority color */
+  transition: all var(--transition-speed) ease;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-grow: 1;
+}
+
+.task-checkbox {
+  min-width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.task-details {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0; /* Prevents shrinking */
+}
+
+.due-date {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  background-color: #f0f0f0;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.delete-btn {
+  padding: 8px 12px;
+  border: none;
+  background-color: var(--color-danger-light);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--transition-speed) ease;
+}
+
+.tasks li:hover .delete-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.delete-btn:hover {
+  background-color: var(--color-danger-strong);
+}
+
+/* --- 7. Task Variants & States --- */
+.tasks li.priority-high { border-color: #f44336; background-color: var(--priority-high); }
+.tasks li.priority-medium { border-color: #ffeb3b; background-color: var(--priority-medium); }
+.tasks li.priority-low { border-color: #4caf50; background-color: var(--priority-low); }
+
+.tasks li.completed {
+  opacity: 0.6;
+}
+
+.tasks li.completed span {
+  text-decoration: line-through;
+}
+
+.tasks li.overdue {
+  border-color: var(--color-danger-strong);
+  background-color: #ffebee;
+}
+
+.overdue .due-date {
+  color: white;
+  background-color: var(--color-danger-strong);
+  font-weight: bold;
+}
+
+.edit-input {
+  flex-grow: 1;
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+}
+
+
+/* --- 8. Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
